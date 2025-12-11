@@ -19,8 +19,143 @@
   }
 }
 
+/* 全局 body：别用 flex，避免影响别的页面 */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #111;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+}
+
+/* 地图容器 */
+.map {
+  position: relative;
+  width: 90vw;
+  max-width: 800px;
+  height: 90vh;
+  background: #b7b3a8;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.35);
+}
+
+/* SVG 线层 */
+.map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 基础节点样式 */
+.node {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f7f3e8;
+  border: 2px solid rgba(40, 40, 40, 0.8);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+  transition: 0.15s ease;
+  cursor: pointer;
+}
+
+.node:hover {
+  background: #fff8e1;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Boss 节点 */
+.node.boss {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+  background: #f0e3a3;
+  border-color: rgba(0, 0, 0, 0.9);
+}
+
+/* 状态：当前层可选 */
+.node-active {
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+}
+
+/* 状态：本层已经选过，其他点禁用 */
+.node-disabled {
+  opacity: 0.25;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* 状态：路径上的点 */
+.node-chosen {
+  background: #ffe58a;
+  box-shadow: 0 0 12px rgba(255, 229, 138, 0.95);
+}
+
+/* 状态：还没到的层，稍微淡一点 */
+.node-future {
+  opacity: 0.6;
+}
+
+/* 预留：如果以后想把“走过但不在当前层”的点做特殊样式，可以用这个 */
+.node-visited {
+  /* 目前不用特别样式，先占位 */
+}
+
+/* 连线基础样式 */
+.edge {
+  stroke: #2e2e2e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 5 8;
+}
+
+/* 路径上已经选择的线 */
+.edge-active {
+  stroke: #ffd166;
+  stroke-width: 4;
+  stroke-dasharray: 0;
+}
+
+/* HP 条 */
+.hp-bar {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 12px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+}
+
+/* 底部按钮区 */
+.foot {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+  z-index: 10;
+}
+
+.foot button {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.15);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.foot button.locked {
+  opacity: 0.28;
+  cursor: not-allowed;
 }
